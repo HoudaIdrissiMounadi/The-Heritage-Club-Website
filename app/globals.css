@@ -1,0 +1,134 @@
+/* -----------------------------------------
+   Imports Tailwind CSS et animations
+------------------------------------------ */
+@import "tailwindcss";        /* Import du framework Tailwind */
+@import "tw-animate-css";     /* Import du plugin d’animations */
+
+
+/* -----------------------------------------
+   Thème clair - Définition des variables CSS
+   (palette de couleurs + radius + sidebar)
+------------------------------------------ */
+:root {
+  --background: #ebe5df;             /* Couleur de fond principale */
+  --foreground: #2a3756;             /* Couleur de texte principale */
+
+  --card: #ffece8;                   /* Fond des cartes */
+  --card-foreground: #2a3756;        /* Texte des cartes */
+
+  --popover: #ffece8;                /* Fond des popovers */
+  --popover-foreground: #2a3756;     /* Texte des popovers */
+
+  --primary: #a91b2e;                /* Couleur principale du site */
+  --primary-foreground: #ebe5df;     /* Texte sur couleur principale */
+
+  --secondary: #554c48;              /* Couleur secondaire */
+  --secondary-foreground: #ebe5df;   /* Texte secondaire */
+
+  --muted: #dac3b6;                  /* Couleur atténuée (UI) */
+  --muted-foreground: #554c48;       /* Texte atténué */
+
+  --accent: #2a3756;                 /* Accent color */
+  --accent-foreground: #ebe5df;      /* Texte accentué */
+
+  --destructive: #a91b2e;            /* Couleur destructive (danger) */
+  --destructive-foreground: #ebe5df; /* Texte sur destructive */
+
+  --border: #554c48;                 /* Couleur des bordures */
+  --input: #dac3b6;                  /* Fond des inputs */
+  --ring: #a91b2e;                   /* Couleur des outlines/rings */
+
+  --chart-1: #a91b2e;                /* Couleurs des graphiques */
+  --chart-2: #2a3756;
+  --chart-3: #554c48;
+  --chart-4: #dac3b6;
+  --chart-5: #ffece8;
+
+  --radius: 0.25rem;                 /* Radius global */
+
+  /* Palette spéciale sidebar */
+  --sidebar: #2a3756;
+  --sidebar-foreground: #ebe5df;
+  --sidebar-primary: #a91b2e;
+  --sidebar-primary-foreground: #ebe5df;
+  --sidebar-accent: #554c48;
+  --sidebar-accent-foreground: #ebe5df;
+  --sidebar-border: #554c48;
+  --sidebar-ring: #a91b2e;
+}
+
+
+/* -----------------------------------------
+   Thème Tailwind personnalisé basé sur :root
+------------------------------------------ */
+@theme inline {
+  /* Polices */
+  --font-sans: "Cormorant Garamond", "Georgia", serif;
+  --font-serif: "Playfair Display", "Georgia", serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+
+  /* Couleurs mappées pour Tailwind */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Couleurs pour les graphiques */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Radius personnalisés */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Couleurs sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+
+/* -----------------------------------------
+   Styles globaux appliqués à tout le site
+------------------------------------------ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;   /* Bordures + outline basés sur le theme */
+  }
+  body {
+    @apply bg-background text-foreground;   /* Fond et texte du site */
+  }
+}
+
+
+/* -----------------------------------------
+   Scroll fluide dans toute la page
+------------------------------------------ */
+html {
+  scroll-behavior: smooth;
+}
